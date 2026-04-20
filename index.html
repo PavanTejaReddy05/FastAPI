@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<head>
+    <title>FastAPI</title>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+            width:100%;
+            
+        }
+        .table{
+            display: flex;
+            flex-direction: column;
+            width:30%;
+            border: 1px solid black;
+            border-radius: 5px;
+        }
+        .container{
+            display: flex;
+            justify-content: space-evenly;
+            margin: 2%;
+        }
+        .container p{
+            width: 20%;
+        }
+    </style>
+</head>
+<body>
+    <div class="table">
+        <div class="container">
+            <p>Name:</p>
+            <input id="name" type="text" placeholder="Enter your name"/>
+        </div>
+        <div class="container">
+            <p>Age:</p>
+            <input id="age" type="text" placeholder="Enter your age">
+        </div>
+        <div class="container">
+            <p>Gender:</p>
+            <input id="genderVal" type="text" placeholder="Enter your gender">
+        </div> 
+        <div class="container">
+            <button id="submit" onclick="submit()">Submit</button>
+        </div>
+    </div>
+</body>
+<script>
+    function submit() {
+        let name = document.getElementById("name")
+        let age= document.getElementById("age")
+        let genderVal = document.getElementById("genderVal")
+        let user={"name":name.value, "age":age.value, "gender":genderVal.value}
+        submitFunc(user)
+    }
+    function submitFunc(user){
+        fetch(`https://fuzzy-disco-r44xw66w9g6jhwq49-8000.app.github.dev/uploadData/${user}`)
+    }
+</script>
