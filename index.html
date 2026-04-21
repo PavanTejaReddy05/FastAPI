@@ -52,9 +52,16 @@
         let age= document.getElementById("age")
         let genderVal = document.getElementById("genderVal")
         let user={"name":name.value, "age":age.value, "gender":genderVal.value}
-        submitFunc(user)
+        submitFunc(name.value, age.value, genderVal.value)
     }
-    function submitFunc(user){
-        fetch(`https://fuzzy-disco-r44xw66w9g6jhwq49-8000.app.github.dev/uploadData/${user}`)
+    function submitFunc(name, age, gender){
+        fetch(`https://fuzzy-disco-r44xw66w9g6jhwq49-8000.app.github.dev/uploadData/${name, age, gender}`,{
+            method:"POST",
+            body: JSON.stringify(user),
+            credentials: "include" 
+        }).then(reply=>reply.json())
+        .then(data=>{
+            alert(data.message)
+            console.log(data)})
     }
 </script>
