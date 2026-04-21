@@ -25,6 +25,11 @@
         .container p{
             width: 20%;
         }
+        #respMessage{
+            color: rgb(105, 214, 105);
+            font-size: 15px;
+            transition : "opacity 0.5s ease"
+        }
     </style>
 </head>
 <body>
@@ -42,8 +47,10 @@
             <input id="genderVal" type="text" placeholder="Enter your gender">
         </div> 
         <div class="container">
-            <button id="submit" onclick="submit()">Submit</button>
+            <button id="submit" onclick="submit()" type="button">Submit</button>
+            <button id="getButton" onclick="getDetails()">Get Details</button>
         </div>
+        <p id="respMessage"></p>
     </div>
 </body>
 <script>
@@ -51,17 +58,31 @@
         let name = document.getElementById("name")
         let age= document.getElementById("age")
         let genderVal = document.getElementById("genderVal")
-        let user={"name":name.value, "age":age.value, "gender":genderVal.value}
-        submitFunc(name.value, age.value, genderVal.value)
+        let user={"name":name.value, "age":Number(age.value), "gender":genderVal.value}
+        submitFunc(user)
     }
-    function submitFunc(name, age, gender){
-        fetch(`https://fuzzy-disco-r44xw66w9g6jhwq49-8000.app.github.dev/uploadData/${name, age, gender}`,{
+    function getDetails(){
+        fetch(`https://fuzzy-disco-r44xw66w9g6jhwq49-8000.app.github.dev/getData`)
+        .then(reply=>JSON.stringify(reply))
+        .then(data=>alert(data.message))
+        .catch(err=>console.error(err))
+    }
+    function submitFunc(user){
+        event.preventDefault();
+        fetch(`https://fuzzy-disco-r44xw66w9g6jhwq49-8000.app.github.dev/uploadData`,{
+            headers:{
+                "Content-Type":"application/json"
+            },
             method:"POST",
-            body: JSON.stringify(user),
-            credentials: "include" 
+            body: JSON.stringify(user)      
         }).then(reply=>reply.json())
         .then(data=>{
-            alert(data.message)
-            console.log(data)})
+            let res=document.getElementById("respMessage")
+                res.textContent = data
+                res.style.color = "green"
+            setTimeout(()=>{
+                res.textContent=""
+            },1000)
+        }).catch(error=>console.log(error))
     }
 </script>
